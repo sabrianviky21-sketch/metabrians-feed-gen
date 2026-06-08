@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MetaBrians — Feed Design Gen</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #07090f;
+  --bg2: #0a0e1a;
+  --card: #0d1221;
+  --card2: #101828;
+  --border: rgba(255,255,255,0.055);
+  --border2: rgba(255,255,255,0.08);
+  --b1: #2563eb;
+  --b2: #3b82f6;
+  --b3: #60a5fa;
+  --b4: #93c5fd;
+  --bdim: rgba(37,99,235,0.12);
+  --bglow: rgba(59,130,246,0.2);
+  --bsoft: rgba(59,130,246,0.07);
+  --green: #10b981;
+  --text: #f1f5ff;
+  --text2: #c8d5f0;
+  --muted: #8098c0;
+  --muted2: #a0b4d8;
+  --font: 'Poppins', sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  padding-bottom: 80px;
+}
+
+/* ── ANIMATED BG ── */
+.bg-orb {
+  position: fixed; border-radius: 50%;
+  pointer-events: none; z-index: 0; filter: blur(100px);
+  animation: orbFloat 12s ease-in-out infinite alternate;
+}
+.bg-orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(37,99,235,0.07) 0%, transparent 65%);
+  top: -200px; left: -150px;
+}
+.bg-orb-2 {
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(99,102,241,0.05) 0%, transparent 65%);
+  bottom: -100px; right: -100px;
+  animation-delay: -6s; animation-duration: 15s;
+}
+.bg-orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(59,130,246,0.04) 0%, transparent 65%);
+  top: 50%; left: 50%; transform: translate(-50%,-50%);
+  animation-delay: -3s; animation-duration: 18s;
+}
+@keyframes orbFloat {
+  0%   { transform: translate(0,0) scale(1); }
+  100% { transform: translate(30px,40px) scale(1.08); }
+}
+
+/* ── HEADER ── */
+.navbar {
+  position: sticky; top: 0; z-index: 200;
+  background: rgba(7,9,15,0.82);
+  backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 36px; height: 62px;
+  display: flex; align-items: center; justify-content: space-between;
+  animation: slideDown 0.5s ease;
+}
+@keyframes slideDown {
+  from { transform: translateY(-100%); opacity: 0; }
+  to   { transform: translateY(0);     opacity: 1; }
+}
+.nav-logo { display: flex; align-items: center; gap: 12px; }
+.nav-icon {
+  width: 36px; height: 36px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+  box-shadow: 0 0 20px rgba(59,130,246,0.4);
+  animation: iconPulse 3s ease-in-out infinite;
+}
+@keyframes iconPulse {
+  0%,100% { box-shadow: 0 0 20px rgba(59,130,246,0.4); }
+  50%      { box-shadow: 0 0 30px rgba(59,130,246,0.7); }
+}
+.nav-brand { font-size: 17px; font-weight: 800; letter-spacing: -0.3px; }
+.nav-brand span { color: var(--b3); }
+.nav-sub { font-size: 9.5px; color: var(--muted2); letter-spacing: 2px; text-transform: uppercase; margin-top: 1px; font-weight: 400; }
+.nav-badges { display: flex; gap: 8px; align-items: center; }
+.pill {
+  padding: 3px 12px; border-radius: 20px;
+  font-size: 10px; font-weight: 600; letter-spacing: 0.8px; border: 1px solid;
+  transition: all 0.2s;
+}
+.pill:hover { transform: translateY(-1px); }
+.pill-g { background: rgba(16,185,129,0.08); border-color: rgba(16,185,129,0.28); color: var(--green); }
+.pill-b { background: rgba(59,130,246,0.08); border-color: rgba(59,130,246,0.28); color: var(--b3); text-transform: uppercase; }
+
+/* ── HERO SECTION ── */
+.hero {
+  position: relative; z-index: 1;
+  text-align: center;
+  padding: 52px 20px 36px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-title {
+  font-size: clamp(26px,4vw,38px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  line-height: 1.15;
+  background: linear-gradient(135deg, #ffffff 0%, #93c5fd 60%, #60a5fa 100%);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 10px;
+}
+.hero-sub {
+  font-size: 14px; color: var(--muted2); font-weight: 400; line-height: 1.7;
+  max-width: 520px; margin: 0 auto 20px;
+}
+.hero-tags { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.hero-tag {
+  background: rgba(255,255,255,0.04); border: 1px solid var(--border2);
+  color: var(--muted2); font-size: 11px; font-weight: 500;
+  padding: 4px 14px; border-radius: 20px;
+  transition: all 0.2s;
+}
+.hero-tag:hover { border-color: rgba(59,130,246,0.35); color: var(--b3); }
+
+/* ── WRAPPER ── */
+.wrapper { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+/* ── MAIN CARD ── */
+.main-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(59,130,246,0.04);
+  animation: fadeUp 0.6s ease 0.35s both;
+  transition: border-color 0.3s;
+}
+.main-card:hover { border-color: rgba(59,130,246,0.12); }
+
+.card-header {
+  padding: 22px 28px 20px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(37,99,235,0.05) 0%, transparent 100%);
+  display: flex; align-items: center; gap: 14px;
+  position: relative; overflow: hidden;
+}
+.card-header::after {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+}
+.card-header-icon {
+  width: 38px; height: 38px; flex-shrink: 0;
+  background: var(--bdim);
+  border: 1px solid rgba(37,99,235,0.22);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px;
+}
+.card-header-title { font-size: 15px; font-weight: 700; }
+.card-header-sub { font-size: 12px; color: var(--muted2); margin-top: 3px; font-weight: 400; }
+
+.card-body { padding: 28px; }
+
+/* ── SECTION DIVIDER ── */
+.sec-div {
+  display: flex; align-items: center; gap: 10px;
+  margin: 28px 0 18px;
+  position: relative;
+}
+.sec-div::after {
+  content: ''; flex: 1; height: 1px;
+  background: linear-gradient(90deg, rgba(37,99,235,0.25), transparent);
+}
+.sec-num {
+  width: 22px; height: 22px;
+  background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+  border-radius: 6px;
+  font-size: 10px; font-weight: 700; color: white;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 10px rgba(59,130,246,0.3);
+}
+.sec-label {
+  font-size: 10px; font-weight: 700; color: var(--muted2);
+  letter-spacing: 1.5px; text-transform: uppercase;
+}
+
+/* ── FORM GRID ── */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.full-w { grid-column: span 2; }
+.form-group { display: flex; flex-direction: column; gap: 7px; }
+
+label {
+  font-size: 10px; font-weight: 700; color: var(--muted);
+  letter-spacing: 0.8px; text-transform: uppercase;
+}
+.lbl-opt { color: var(--muted); font-weight: 400; text-transform: none; letter-spacing: 0; font-size: 10px; }
+
+input[type="text"], select, textarea {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 10px;
+  color: var(--text);
+  font-family: var(--font); font-size: 13px; font-weight: 400;
+  transition: all 0.2s;
+  appearance: none; -webkit-appearance: none;
+}
+select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11' viewBox='0 0 24 24' fill='none' stroke='%233d5070' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 13px center;
+  background-color: rgba(255,255,255,0.025);
+  padding-right: 36px; cursor: pointer; color: var(--b4); font-weight: 500;
+}
+select option { background: #0d1221; color: var(--text); }
+input[type="text"]:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(59,130,246,0.55);
+  background: rgba(59,130,246,0.05);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.1);
+  transform: translateY(-1px);
+}
+input::placeholder, textarea::placeholder { color: #1e2e45; }
+
+/* ── UPLOAD ZONE ── */
+.upload-zone {
+  border: 1.5px dashed rgba(59,130,246,0.35);
+  background: rgba(37,99,235,0.02);
+  border-radius: 11px; padding: 22px;
+  text-align: center; cursor: pointer;
+  transition: all 0.25s; position: relative;
+}
+.upload-zone:hover {
+  border-color: rgba(59,130,246,0.5);
+  background: rgba(59,130,246,0.06);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(59,130,246,0.1);
+}
+.upload-zone .hidden-file {
+  position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.upload-icon { font-size: 22px; margin-bottom: 6px; display: block; }
+.upload-zone p { font-size: 12px; color: var(--muted2); font-weight: 500; }
+.upload-zone span { font-size: 10px; color: var(--muted); display: block; margin-top: 3px; letter-spacing: 0.5px; }
+
+/* ── MOOD PILLS ── */
+.mood-wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.mood-pill {
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.11);
+  padding: 7px 15px; border-radius: 20px;
+  font-size: 11.5px; color: var(--muted2);
+  cursor: pointer; display: flex; align-items: center; gap: 6px;
+  transition: all 0.2s; user-select: none; font-weight: 500;
+}
+.mood-pill:hover {
+  border-color: rgba(59,130,246,0.35); color: var(--b3);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(59,130,246,0.1);
+}
+.mood-pill.active {
+  background: var(--b1); border-color: var(--b1);
+  color: #fff; font-weight: 600;
+  box-shadow: 0 0 16px rgba(37,99,235,0.45);
+  transform: translateY(-1px);
+}
+
+/* ── GENERATE BUTTON ── */
+.btn-master {
+  width: 100%; margin-top: 28px; padding: 15px;
+  background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+  border: none; border-radius: 12px;
+  color: white; font-family: var(--font); font-size: 14px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.5px; text-transform: uppercase;
+  transition: all 0.25s;
+  position: relative; overflow: hidden;
+  box-shadow: 0 8px 24px rgba(37,99,235,0.3);
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.btn-master::before {
+  content: ''; position: absolute; top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transition: left 0.45s;
+}
+.btn-master:hover::before { left: 100%; }
+.btn-master:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(37,99,235,0.45);
+}
+.btn-master:active { transform: scale(0.98); }
+.btn-master .btn-icon { font-size: 18px; animation: zap 1.5s ease-in-out infinite; }
+@keyframes zap {
+  0%,100% { transform: scale(1) rotate(0deg); }
+  50%      { transform: scale(1.2) rotate(-10deg); }
+}
+
+/* ── OUTPUT PANEL ── */
+.output-panel {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.4);
+  animation: fadeUp 0.6s ease 0.5s both;
+}
+.output-panel-header {
+  padding: 20px 28px 18px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(37,99,235,0.04) 0%, transparent 100%);
+  position: relative; overflow: hidden;
+}
+.output-panel-header::after {
+  content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(59,130,246,0.35), transparent);
+}
+.output-panel-header h3 { font-size: 15px; font-weight: 700; }
+.output-panel-header p { font-size: 12px; color: var(--muted2); margin-top: 3px; font-weight: 400; }
+
+.output-body { padding: 24px 28px; }
+
+/* ── EMPTY STATE ── */
+.empty-hint {
+  text-align: center; padding: 50px 20px;
+  animation: fadeUp 0.4s ease;
+}
+.empty-hint .empty-ico { font-size: 48px; display: block; margin-bottom: 14px; opacity: 0.25; }
+.empty-hint p { font-size: 13px; color: var(--muted); line-height: 1.8; }
+
+/* ── OUTPUT ITEMS ── */
+.output-box-item {
+  background: rgba(7,9,15,0.7);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px; padding: 20px; margin-bottom: 16px;
+  opacity: 0; transform: translateY(12px);
+  animation: boxIn 0.3s ease forwards;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.output-box-item:last-child { margin-bottom: 0; }
+.output-box-item:hover {
+  border-color: rgba(59,130,246,0.15);
+  box-shadow: 0 0 0 1px rgba(59,130,246,0.08);
+}
+@keyframes boxIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+.output-box-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 12px;
+}
+.feed-indicator {
+  font-size: 11px; font-weight: 700; color: var(--b3);
+  text-transform: uppercase; letter-spacing: 0.8px;
+  display: flex; align-items: center; gap: 8px;
+}
+.feed-indicator::before {
+  content: ''; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--b2);
+  box-shadow: 0 0 6px var(--b2);
+  animation: blink 2s ease-in-out infinite;
+}
+@keyframes blink {
+  0%,100% { opacity: 1; } 50% { opacity: 0.3; }
+}
+.btn-copy {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.13);
+  color: var(--muted2); padding: 6px 16px;
+  border-radius: 7px; font-family: var(--font); font-size: 11px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s; white-space: nowrap;
+}
+.btn-copy:hover {
+  background: rgba(59,130,246,0.1);
+  border-color: rgba(59,130,246,0.35); color: var(--b3);
+  transform: translateY(-1px);
+}
+.prompt-textarea {
+  width: 100%; height: 190px;
+  background: transparent; border: none; resize: vertical;
+  color: #4a8fcc; font-family: 'Courier New', monospace;
+  font-size: 11.5px; line-height: 1.7;
+  transition: color 0.2s;
+}
+.prompt-textarea:focus { outline: none; color: #6aafdf; }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%) translateY(80px); opacity: 0;
+  background: rgba(10,25,50,0.95);
+  border: 1px solid rgba(59,130,246,0.4); color: var(--b3);
+  padding: 11px 24px; border-radius: 12px;
+  font-size: 12.5px; font-weight: 600;
+  backdrop-filter: blur(12px);
+  display: flex; align-items: center; gap: 9px;
+  z-index: 999; transition: all 0.35s cubic-bezier(0.34,1.56,0.64,1);
+  box-shadow: 0 8px 32px rgba(37,99,235,0.2);
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── DIVIDER ── */
+.line-div { height: 1px; background: var(--border); margin: 4px 0 20px; }
+
+/* ── STAGGER ANIMATIONS FOR FORM GROUPS ── */
+.form-group { animation: fadeUp 0.4s ease both; }
+.form-group:nth-child(1)  { animation-delay: 0.05s; }
+.form-group:nth-child(2)  { animation-delay: 0.08s; }
+.form-group:nth-child(3)  { animation-delay: 0.11s; }
+.form-group:nth-child(4)  { animation-delay: 0.14s; }
+.form-group:nth-child(5)  { animation-delay: 0.17s; }
+.form-group:nth-child(6)  { animation-delay: 0.20s; }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(59,130,246,0.2); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(59,130,246,0.4); }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 700px) {
+  .navbar { padding: 0 18px; }
+  .wrapper { padding: 0 14px; }
+  .card-body { padding: 20px; }
+  .form-grid { grid-template-columns: 1fr; }
+  .full-w { grid-column: span 1; }
+  .hero-title { font-size: 26px; }
+  .output-body { padding: 18px; }
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orb bg-orb-1"></div>
+<div class="bg-orb bg-orb-2"></div>
+<div class="bg-orb bg-orb-3"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <div class="nav-icon">⚡</div>
+    <div>
+      <div class="nav-brand">Meta<span>Brians</span></div>
+      <div class="nav-sub">Feed Design Gen</div>
+    </div>
+  </div>
+  <div class="nav-badges">
+    <div class="pill pill-g">● LIVE</div>
+    <div class="pill pill-b">Free Tool</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <h1 class="hero-title">AI Feed Prompt Generator</h1>
+  <p class="hero-sub">Isi data kampanye kamu — dapatkan prompt Instagram feed siap pakai untuk ChatGPT, Gemini, atau Midjourney</p>
+  <div class="hero-tags">
+    <span class="hero-tag">✦ 3 / 6 / 9 / 12 Grid</span>
+    <span class="hero-tag">✦ Semua Jenis Produk</span>
+    <span class="hero-tag">✦ Upload Foto Opsional</span>
+    <span class="hero-tag">✦ Tanpa Login</span>
+  </div>
+</div>
+
+<div class="wrapper">
+
+  <!-- FORM CARD -->
+  <div class="main-card">
+    <div class="card-header">
+      <div class="card-header-icon">✏️</div>
+      <div>
+        <div class="card-header-title">Konfigurasi Campaign</div>
+        <div class="card-header-sub">Isi semua data, lalu klik Generate untuk mendapatkan prompt per feed</div>
+      </div>
+    </div>
+    <div class="card-body">
+
+      <div class="form-grid">
+
+        <!-- SECTION 1 -->
+        <div class="full-w">
+          <div class="sec-div"><div class="sec-num">1</div><div class="sec-label">Informasi Produk</div></div>
+        </div>
+        <div class="form-group">
+          <label>Nama Produk / Brand / Jasa</label>
+          <input type="text" id="prodName" placeholder="Contoh: Gamis Medina Set / Armor Shield Case">
+        </div>
+        <div class="form-group">
+          <label>Deskripsi Singkat</label>
+          <input type="text" id="prodDesc" placeholder="Material, bentuk, keunikan, atau tekstur produk...">
+        </div>
+        <div class="form-group full-w">
+          <label>Foto Produk / Visual Referensi <span class="lbl-opt">(opsional)</span></label>
+          <div class="upload-zone">
+            <span class="upload-icon">🖼️</span>
+            <p>Klik atau drag foto referensi di sini</p>
+            <span>JPG · PNG · WEBP</span>
+            <input type="file" id="prodFile" class="hidden-file" accept="image/*" onchange="updateUploadLabel(this)">
+          </div>
+        </div>
+
+        <!-- SECTION 2 -->
+        <div class="full-w">
+          <div class="sec-div"><div class="sec-num">2</div><div class="sec-label">Brand & Kontak</div></div>
+        </div>
+        <div class="form-group">
+          <label>Nama Brand</label>
+          <input type="text" id="brandName" placeholder="Contoh: Medina Hijab / CaseMaster">
+        </div>
+        <div class="form-group">
+          <label>Logo Brand <span class="lbl-opt">(opsional)</span></label>
+          <div class="upload-zone" style="padding:13px">
+            <span class="upload-icon" style="font-size:16px;margin-bottom:3px">🏷️</span>
+            <p id="logoLabel" style="font-size:11px">Upload logo brand</p>
+            <input type="file" id="brandLogo" class="hidden-file" accept="image/*" onchange="updateUploadLabel(this)">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>WhatsApp</label>
+          <input type="text" id="waNum" placeholder="0812-xxxx-xxxx">
+        </div>
+        <div class="form-group">
+          <label>Instagram (@)</label>
+          <input type="text" id="igUser" placeholder="@brand.id">
+        </div>
+        <div class="form-group">
+          <label>TikTok (@)</label>
+          <input type="text" id="ttUser" placeholder="@brand.tiktok">
+        </div>
+        <div class="form-group">
+          <label>Tujuan Campaign</label>
+          <select id="campaignGoal">
+            <option value="Promo Penjualan">Promo Penjualan</option>
+            <option value="Awareness">Awareness</option>
+            <option value="Launching Produk">Launching Produk</option>
+            <option value="Branding">Branding</option>
+            <option value="Event">Event</option>
+          </select>
+        </div>
+
+        <!-- SECTION 3 -->
+        <div class="full-w">
+          <div class="sec-div"><div class="sec-num">3</div><div class="sec-label">Layout Grid Feed</div></div>
+        </div>
+        <div class="form-group full-w">
+          <label>Jumlah Potongan Feed</label>
+          <select id="feedGrid">
+            <option value="3">3 Feed Grid Banner</option>
+            <option value="6">6 Feed Grid Banner</option>
+            <option value="9">9 Feed Grid Banner</option>
+            <option value="12">12 Feed Grid Banner</option>
+          </select>
+        </div>
+
+        <!-- SECTION 4 -->
+        <div class="full-w">
+          <div class="sec-div"><div class="sec-num">4</div><div class="sec-label">Materi Copywriting</div></div>
+        </div>
+        <div class="form-group full-w">
+          <label>Headline Utama</label>
+          <input type="text" id="txtHeadline" placeholder="Tulis judul promosi utama...">
+        </div>
+        <div class="form-group">
+          <label>Harga / Promo</label>
+          <input type="text" id="txtPrice" placeholder="Diskon 20% / Rp150.000">
+        </div>
+        <div class="form-group">
+          <label>Call To Action</label>
+          <select id="txtCtaSelect" onchange="syncCta()">
+            <option value="">— Pilih CTA —</option>
+            <option value="BELI SEKARANG">🛒 Beli Sekarang</option>
+            <option value="ORDER SEKARANG">📦 Order Sekarang</option>
+            <option value="AMBIL PROMONYA">🎁 Ambil Promonya</option>
+            <option value="DAFTAR SEKARANG">📝 Daftar Sekarang</option>
+            <option value="HUBUNGI KAMI">📞 Hubungi Kami</option>
+            <option value="KONSULTASI GRATIS">💬 Konsultasi Gratis</option>
+            <option value="CEK HARGA">🏷️ Cek Harga</option>
+            <option value="KLAIM DISKON">✂️ Klaim Diskon</option>
+            <option value="DOWNLOAD SEKARANG">⬇️ Download Sekarang</option>
+            <option value="COBA GRATIS">🆓 Coba Gratis</option>
+            <option value="PESAN VIA WA">💬 Pesan Via WA</option>
+            <option value="LIHAT KOLEKSI">👀 Lihat Koleksi</option>
+            <option value="DAPATKAN PENAWARAN">🔥 Dapatkan Penawaran</option>
+            <option value="DAFTAR MEMBER">⭐ Daftar Member</option>
+            <option value="custom">✏️ Ketik Sendiri...</option>
+          </select>
+          <input type="text" id="txtCta" placeholder="Tulis CTA custom..." style="margin-top:8px;display:none">
+        </div>
+        <div class="form-group full-w">
+          <label>Subheadline</label>
+          <input type="text" id="txtSubheadline" placeholder="Kalimat penjelasan tambahan...">
+        </div>
+
+        <!-- SECTION 5 -->
+        <div class="full-w">
+          <div class="sec-div"><div class="sec-num">5</div><div class="sec-label">Segmentasi & Estetika</div></div>
+        </div>
+        <div class="form-group">
+          <label>Target Audience</label>
+          <select id="targetAudience">
+            <option value="Umum">Umum (Semua Kalangan)</option>
+            <option value="Mahasiswa">Mahasiswa</option>
+            <option value="Remaja">Remaja</option>
+            <option value="Profesional">Profesional</option>
+            <option value="Ibu Rumah Tangga">Ibu Rumah Tangga</option>
+            <option value="Pebisnis">Pebisnis</option>
+            <option value="Anak Muda">Anak Muda (Gen Z)</option>
+            <option value="Lansia">Lansia / Senior</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Gaya Visual</label>
+          <select id="visualStyle">
+            <option value="Modern Indonesian Branding">Modern Indonesian Branding</option>
+            <option value="Luxury Premium">Luxury Premium</option>
+            <option value="Minimalist Modern">Minimalist Modern</option>
+            <option value="Clean Corporate">Clean Corporate</option>
+            <option value="Beauty & Skincare">Beauty & Skincare</option>
+            <option value="Fashion Editorial">Fashion Editorial</option>
+            <option value="Futuristic">Futuristic</option>
+            <option value="Dark Elegant">Dark Elegant</option>
+            <option value="Bright Fresh">Bright Fresh</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Warna Utama (Latar)</label>
+          <select id="colorMainSelect" onchange="syncColor('colorMainSelect','colorMain')">
+            <option value="">— Pilih Warna —</option>
+            <option value="Merah">🔴 Merah</option>
+            <option value="Merah Marun">🔴 Merah Marun</option>
+            <option value="Oranye">🟠 Oranye</option>
+            <option value="Kuning">🟡 Kuning</option>
+            <option value="Kuning Emas">🟡 Kuning Emas</option>
+            <option value="Hijau">🟢 Hijau</option>
+            <option value="Hijau Sage">🟢 Hijau Sage</option>
+            <option value="Biru">🔵 Biru</option>
+            <option value="Biru Navy">🔵 Biru Navy</option>
+            <option value="Biru Langit">🩵 Biru Langit</option>
+            <option value="Ungu">🟣 Ungu</option>
+            <option value="Ungu Lavender">🟣 Ungu Lavender</option>
+            <option value="Pink">🩷 Pink</option>
+            <option value="Pink Dusty">🩷 Pink Dusty</option>
+            <option value="Hitam Matte">⚫ Hitam Matte</option>
+            <option value="Abu-Abu Gelap">🔘 Abu-Abu Gelap</option>
+            <option value="Abu-Abu">🔘 Abu-Abu</option>
+            <option value="Putih Bersih">⚪ Putih Bersih</option>
+            <option value="Krem / Off-White">🟤 Krem / Off-White</option>
+            <option value="Coklat">🟤 Coklat</option>
+            <option value="Coklat Tua">🟤 Coklat Tua</option>
+            <option value="custom">✏️ Ketik Sendiri...</option>
+          </select>
+          <input type="text" id="colorMain" placeholder="Tulis warna custom..." style="margin-top:8px;display:none">
+        </div>
+        <div class="form-group">
+          <label>Warna Aksen</label>
+          <select id="colorAccentSelect" onchange="syncColor('colorAccentSelect','colorAccent')">
+            <option value="">— Pilih Warna —</option>
+            <option value="Putih">⚪ Putih</option>
+            <option value="Putih Krem">⚪ Putih Krem</option>
+            <option value="Gold Emas">🟡 Gold Emas</option>
+            <option value="Kuning">🟡 Kuning</option>
+            <option value="Silver">🔘 Silver</option>
+            <option value="Hitam">⚫ Hitam</option>
+            <option value="Merah">🔴 Merah</option>
+            <option value="Oranye">🟠 Oranye</option>
+            <option value="Biru">🔵 Biru</option>
+            <option value="Biru Langit">🩵 Biru Langit</option>
+            <option value="Hijau Neon">🟢 Hijau Neon</option>
+            <option value="Pink">🩷 Pink</option>
+            <option value="Ungu">🟣 Ungu</option>
+            <option value="Bronze">🟤 Bronze</option>
+            <option value="Rose Gold">🩷 Rose Gold</option>
+            <option value="custom">✏️ Ketik Sendiri...</option>
+          </select>
+          <input type="text" id="colorAccent" placeholder="Tulis warna aksen custom..." style="margin-top:8px;display:none">
+        </div>
+
+        <!-- MOOD PILLS -->
+        <div class="form-group full-w">
+          <label>Mood / Vibe</label>
+          <div class="mood-wrap">
+            <div class="mood-pill active" onclick="selectMood('Enerjik',this)">⚡ Enerjik</div>
+            <div class="mood-pill" onclick="selectMood('Mewah',this)">💎 Mewah</div>
+            <div class="mood-pill" onclick="selectMood('Elegan',this)">✨ Elegan</div>
+            <div class="mood-pill" onclick="selectMood('Eksklusif',this)">👑 Eksklusif</div>
+            <div class="mood-pill" onclick="selectMood('Fresh',this)">🌿 Fresh</div>
+            <div class="mood-pill" onclick="selectMood('Premium',this)">🏆 Premium</div>
+            <div class="mood-pill" onclick="selectMood('Natural',this)">🌱 Natural</div>
+            <div class="mood-pill" onclick="selectMood('Feminin',this)">🌸 Feminin</div>
+            <div class="mood-pill" onclick="selectMood('Maskulin',this)">🔥 Maskulin</div>
+          </div>
+        </div>
+
+      </div><!-- end form-grid -->
+
+      <button class="btn-master" onclick="buildMetaBriansPrompts()">
+        <span class="btn-icon">⚡</span> Generate Prompt Sekarang
+      </button>
+    </div>
+  </div>
+
+  <!-- OUTPUT PANEL -->
+  <div class="output-panel">
+    <div class="output-panel-header">
+      <h3>Output Prompt</h3>
+      <p>Prompt siap pakai muncul di sini — copy &amp; paste ke ChatGPT / Gemini, lalu attach foto jika ada</p>
+    </div>
+    <div class="output-body">
+      <div id="outputContainer">
+        <div class="empty-hint">
+          <span class="empty-ico">🎨</span>
+          <p>Isi form di atas lalu klik <strong style="color:var(--b3)">Generate Prompt</strong><br>untuk mendapatkan prompt per feed yang siap dipakai</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end wrapper -->
+
+<div class="toast" id="toast">✓ Prompt berhasil disalin!</div>
+
+<script>
+let selectedMoodValue = "Enerjik";
+
+function syncCta() {
+  const sel = document.getElementById('txtCtaSelect');
+  const inp = document.getElementById('txtCta');
+  if (sel.value === 'custom') {
+    inp.style.display = 'block';
+    inp.focus();
+  } else {
+    inp.style.display = 'none';
+    inp.value = '';
+  }
+}
+
+function syncColor(selectId, inputId) {
+  const sel = document.getElementById(selectId);
+  const inp = document.getElementById(inputId);
+  if (sel.value === 'custom') {
+    inp.style.display = 'block';
+    inp.focus();
+  } else {
+    inp.style.display = 'none';
+    inp.value = '';
+  }
+}
+
+function selectMood(value, el) {
+  document.querySelectorAll('.mood-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  selectedMoodValue = value;
+}
+
+function updateUploadLabel(input) {
+  if (input.files.length > 0) {
+    const pLabel = input.parentElement.querySelector('p');
+    if (pLabel) pLabel.innerText = '✓ ' + input.files[0].name;
+  }
+}
+
+function toTitleCase(str) {
+  return str.replace(/\w\S*/g, t => t.charAt(0).toUpperCase() + t.substr(1).toLowerCase());
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function buildMetaBriansPrompts() {
+  const prodName    = document.getElementById('prodName').value    || '[Product]';
+  const prodDesc    = document.getElementById('prodDesc').value    || '';
+  const brandName   = document.getElementById('brandName').value   || '[Brand]';
+  const igUser      = document.getElementById('igUser').value      || '';
+  const waNum       = document.getElementById('waNum').value       || '';
+  const ttUser      = document.getElementById('ttUser').value      || '';
+  const campaignGoal= document.getElementById('campaignGoal').value;
+  const gridCount   = parseInt(document.getElementById('feedGrid').value);
+  const headline    = document.getElementById('txtHeadline').value || '[Headline]';
+  const price       = document.getElementById('txtPrice').value    || '';
+  const subheadline = document.getElementById('txtSubheadline').value || '';
+  const ctaSel = document.getElementById('txtCtaSelect').value;
+  const cta = (ctaSel === 'custom' || ctaSel === '')
+    ? (document.getElementById('txtCta').value || '')
+    : ctaSel;
+  const targetAudience = document.getElementById('targetAudience').value;
+  const visualStyle    = document.getElementById('visualStyle').value;
+
+  const cmSel = document.getElementById('colorMainSelect').value;
+  const colorMain = (cmSel === 'custom' || cmSel === '')
+    ? (document.getElementById('colorMain').value || 'Neutral')
+    : cmSel;
+  const caSel = document.getElementById('colorAccentSelect').value;
+  const colorAccent = (caSel === 'custom' || caSel === '')
+    ? (document.getElementById('colorAccent').value || 'White')
+    : caSel;
+
+  const hasProdFile = document.getElementById('prodFile').files.length > 0;
+  const hasLogoFile = document.getElementById('brandLogo').files.length > 0;
+
+  const container = document.getElementById('outputContainer');
+  container.innerHTML = '';
+
+  // Material directive based on visual style
+  let materialStyleDirective = 'flawless, realistic, and high-fidelity product material presentation';
+  if (visualStyle === 'Beauty & Skincare') {
+    materialStyleDirective = 'radiant, clean, immaculate cosmetic container texture with premium translucent liquid styling';
+  } else if (visualStyle === 'Clean Corporate' || visualStyle === 'Futuristic') {
+    materialStyleDirective = 'sleek matte, brushed metal, or crystal clear geometric engineering reflections with high contrast lines';
+  } else if (visualStyle === 'Fashion Editorial' || visualStyle === 'Luxury Premium') {
+    materialStyleDirective = 'sophisticated apparel drapery, detailed luxury fabric weave textures, and ultra-realistic textile folds';
+  } else if (visualStyle === 'Dark Elegant') {
+    materialStyleDirective = 'premium dark product styling with glossy obsidian or sleek glass reflections and deep moody shadowing';
+  } else if (visualStyle === 'Modern Indonesian Branding' || visualStyle === 'Bright Fresh') {
+    materialStyleDirective = 'highly appealing, vivid, crisp, and high-fidelity professional commercial product rendering';
+  }
+
+  for (let i = 1; i <= gridCount; i++) {
+    let panelContext = '';
+    let finalHeadline = headline;
+    if (gridCount === 3) {
+      if (i === 1) { panelContext = 'POSITION: LEFT PANEL (1 of 3) of a continuous 3-panel seamless grid banner. Structure the layout to cleanly cut at the right edge to flow perfectly into the next grid tile.'; finalHeadline = toTitleCase(headline); }
+      if (i === 2) { panelContext = 'POSITION: CENTER HERO PANEL (2 of 3) of a continuous 3-panel seamless grid banner. Position the core product as the giant centerpiece. Both left and right boundaries must seamlessly blend into adjacent tiles.'; finalHeadline = headline.toUpperCase(); }
+      if (i === 3) { panelContext = 'POSITION: RIGHT PANEL (3 of 3) of a continuous 3-panel seamless grid banner. Focus layout elements on clear closing promotion fields. The left edge must match perfectly with the center post layout.'; finalHeadline = toTitleCase(headline); }
+    } else {
+      panelContext = `POSITION: Grid element number ${i} inside a structured continuous multi-post seamless banner sequence of ${gridCount} total tiles. Balance open negative space and align textures to flow cleanly with adjacent grid squares.`;
+      finalHeadline = (i % 2 === 0) ? headline.toUpperCase() : toTitleCase(headline);
+    }
+
+    let imageRef = '';
+    if (hasProdFile) imageRef += `\n- PRODUCT VISUAL REFERENCE: Carefully examine the attached reference image. Replicate its exact form, authentic look, and texture blueprint for "${prodName}".`;
+    if (hasLogoFile) imageRef += `\n- LOGO PLACEMENT COMPLIANCE: Analyze the attached vector brand mark graphic. Render this brand icon signature cleanly onto the designated design grid.`;
+
+    const promptText = `FORMAT: Single Instagram Feed Asset • Portrait 4:5 Aspect Ratio (1080x1350) • Premium Commercial Composition.
+GRID POSITIONING CONTEXT: ${panelContext}
+
+CAMPAIGN PROFILE STRUCT:
+- Brand Identifier: [Brand Name: ${brandName}]
+- Digital Contact Footer Configuration:
+  * [WhatsApp Round Emblem Icon] ${waNum}
+  * [Instagram Gradient Emblem Icon] ${igUser}
+  * [TikTok Square Emblem Icon] ${ttUser}
+- Marketing Angle: Target Campaign is oriented for "${campaignGoal}"
+- Core Subject Target: "${prodName}" — Details: ${prodDesc}${imageRef}
+- Demographic Audience Target: ${targetAudience}
+- Aesthetic Theme Archetype: ${visualStyle} with a dominant [${selectedMoodValue}] vibe configuration
+
+VISUAL PALETTE SELECTION:
+- Primary Base Canvas Layer: ${colorMain}
+- Structural Accent Highlights: ${colorAccent}
+
+MANDATORY EDITORIAL TEXT ELEMENTS (FEED POST ${i} SPECIFIC):
+- Main Focal Headline: "${finalHeadline}"
+- Secondary Support Sub-line: "${subheadline}"
+- Promotional Pricing Anchor: "${price}"
+- Direct Call-To-Action Element: "${cta}"
+
+TECHNICAL RENDERING SPECS:
+Execute a high-end commercial advertising setup. The primary hero subject must feature ${materialStyleDirective}. Apply professional commercial studio lighting mechanics to establish rich contrast depth, crisp specular highlights, and realistic physics-bound drop shadows. The layout must strictly preserve strong text hierarchy and breathable negative space boundaries.
+
+CRITICAL FOOTER LAYOUT RULE: Render ONLY the official graphic brand social media logo symbol immediately followed by the specific contact information string on the exact same line. Do not print alphabet headers, markers or text descriptors like 'WA:', 'IG:', or 'TikTok:' near the icon shapes. Clean layout presentation, 4K texture definition, absolute promotional readiness.`;
+
+    const box = document.createElement('div');
+    box.className = 'output-box-item';
+    box.style.animationDelay = `${(i-1)*0.08}s`;
+    box.innerHTML = `
+      <div class="output-box-header">
+        <span class="feed-indicator">Feed Post ${i} dari ${gridCount}</span>
+        <button class="btn-copy" onclick="copyToClipboard(this)">Salin Prompt ${i}</button>
+      </div>
+      <textarea class="prompt-textarea" readonly>${promptText}</textarea>`;
+    container.appendChild(box);
+  }
+
+  showToast(`✓ ${gridCount} prompt berhasil digenerate!`);
+  document.querySelector('.output-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyToClipboard(btn) {
+  const ta = btn.parentElement.nextElementSibling;
+  navigator.clipboard.writeText(ta.value).then(() => {
+    const orig = btn.innerText;
+    btn.innerText = '✓ Tersalin!';
+    btn.style.background = 'rgba(16,185,129,0.12)';
+    btn.style.borderColor = 'rgba(16,185,129,0.35)';
+    btn.style.color = '#10b981';
+    showToast('✓ Prompt disalin — paste ke ChatGPT atau Gemini!');
+    setTimeout(() => {
+      btn.innerText = orig;
+      btn.style.background = '';
+      btn.style.borderColor = '';
+      btn.style.color = '';
+    }, 1800);
+  }).catch(() => {
+    ta.select();
+    document.execCommand('copy');
+  });
+}
+</script>
+</body>
+</html>
